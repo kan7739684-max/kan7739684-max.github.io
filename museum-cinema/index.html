@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Школа музейного кино в Галерее Ильи Глазунова</title>
+  <meta name="description" content="Детская творческая студия при Галерее Ильи Глазунова, в которой картины оживают на стыке живописи, литературы и искусственного интеллекта.">
+  <meta property="og:title" content="Школа музейного кино в Галерее Ильи Глазунова">
+  <meta property="og:description" content="Творческая студия для детей и семей, где музейные картины оживают на стыке живописи, литературы и искусственного интеллекта.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="assets/painting.jpg">
+  <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sofia-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/prata-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+/* Шрифты лежат рядом со страницей (assets/fonts), внешних сервисов нет. Лицензия SIL OFL 1.1. */
+@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113}
+@font-face{font-family:"Sofia Sans Condensed";font-style:normal;font-weight:500 800;font-display:swap;src:url(assets/fonts/sofia-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans Condensed";font-style:normal;font-weight:500 800;font-display:swap;src:url(assets/fonts/sofia-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Sofia Sans Condensed";font-style:normal;font-weight:500 800;font-display:swap;src:url(assets/fonts/sofia-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113}
+@font-face{font-family:"Prata";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/prata-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Prata";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/prata-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --white:#fff; --ink:#111114; --grey:#6b6d76; --line:#111114;
+  --beige:#E5E5DA; --khaki:#AFAF87; --greyblue:#A2B7BC;
+  --green:#76DD76; --blue:#2B57EF; --red:#FF221D; --sky:#6ECBFF;
+  --lavender:#A493CE; --yellow:#F6FF9F; --orange:#FF7A40; --pinklight:#FCCAE4; --pink:#FF52B5;
+  --font:"Onest","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --display:"Sofia Sans Condensed","Onest","Arial Narrow",sans-serif;
+  --serif:"Prata","Times New Roman",Georgia,serif;
+  --pad:clamp(16px,4vw,56px);
+  --sec:clamp(64px,8vw,128px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.5 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
+p{margin:0}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.kicker{display:block;font:700 12px/1.3 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.h2{font-size:clamp(34px,4.2vw,64px);line-height:1;letter-spacing:-.03em;margin:0 0 clamp(28px,3vw,48px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;font:700 15px/1.1 var(--font);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;text-align:center;color:var(--ink);background:transparent;border:2px solid var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn-cta{background:var(--orange);border-color:var(--orange)}
+.btn-cta:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn:focus-visible,.qa__q:focus-visible,.nav a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.link{font-weight:700;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
+
+/* ---------- шапка ---------- */
+.header{position:relative;z-index:20;background:#fff;border-bottom:1px solid var(--beige)}
+.header__in{display:flex;align-items:stretch;justify-content:space-between;min-height:76px;padding-right:0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;padding:10px 0}
+.brand__mark{width:44px;height:44px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff}
+.brand__txt{font:800 20px/.92 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.brand__txt small{display:block;font:600 11px/1.2 var(--font);letter-spacing:.08em;color:var(--grey);margin-top:5px}
+.nav{display:flex;align-items:center;gap:clamp(16px,2vw,32px);margin-left:auto;padding:0 clamp(16px,2.4vw,40px)}
+.nav a{font:500 13px/1 var(--font);text-transform:uppercase;letter-spacing:.03em;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--ink)}
+.corner{display:flex;flex-direction:column;justify-content:center;gap:10px;background:var(--orange);padding:12px 24px;text-decoration:none;min-width:200px}
+.corner span{font:500 13px/1.25 var(--font)}
+.corner b{font:700 13px/1 var(--font);text-transform:uppercase;letter-spacing:.04em}
+.corner:hover{background:var(--ink);color:#fff}
+.burger{display:none;align-self:center;width:48px;height:48px;margin-right:var(--pad);border:2px solid var(--ink);background:#fff;cursor:pointer;position:relative}
+.burger span,.burger span::before,.burger span::after{position:absolute;left:12px;width:20px;height:2px;background:var(--ink);content:"";transition:transform .2s}
+.burger span{top:21px}.burger span::before{left:0;top:-6px}.burger span::after{left:0;top:6px}
+.header.is-open .burger span{background:transparent}
+.header.is-open .burger span::before{transform:translateY(6px) rotate(45deg)}
+.header.is-open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- первый экран ---------- */
+.hero{position:relative;overflow:hidden;text-align:center;padding:clamp(20px,2.4vw,32px) 0 0}
+.hero__top{font:700 clamp(11px,1vw,15px)/1.3 var(--font);letter-spacing:.12em;text-transform:uppercase}
+.hero__title{position:relative;z-index:2;max-width:1180px;margin:clamp(24px,3vw,44px) auto 0;font:400 clamp(40px,7.4vw,108px)/.92 var(--serif);letter-spacing:-.02em;text-transform:uppercase;color:#14143a}
+.hero__title span{display:block;font-size:.44em;letter-spacing:.03em;margin-top:.22em}
+.hero__sub{position:relative;z-index:2;margin:clamp(16px,2vw,28px) auto 0;font:500 clamp(20px,2.2vw,32px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.06em}
+.wash{position:relative;height:clamp(200px,24vw,350px);margin-top:clamp(8px,1.4vw,20px)}
+.wash i{position:absolute;border-radius:50%;filter:blur(clamp(16px,2vw,30px));opacity:.85;mix-blend-mode:multiply}
+.wash i:nth-child(1){left:-6%;bottom:-30%;width:42%;height:95%;background:var(--sky)}
+.wash i:nth-child(2){left:18%;bottom:-36%;width:30%;height:80%;background:var(--pink);opacity:.55}
+.wash i:nth-child(3){left:36%;bottom:-20%;width:34%;height:110%;background:var(--yellow);opacity:.95}
+.wash i:nth-child(4){left:56%;bottom:-38%;width:30%;height:90%;background:var(--green);opacity:.6}
+.wash i:nth-child(5){left:74%;bottom:-24%;width:36%;height:100%;background:var(--lavender)}
+.wash i:nth-child(6){left:44%;bottom:-48%;width:18%;height:70%;background:var(--orange);opacity:.55}
+.frames{position:absolute;inset:auto 0 0 0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,1.6vw,24px);padding-bottom:clamp(18px,2.4vw,36px);z-index:2}
+.frames span{display:block;border:clamp(5px,.6vw,9px) solid var(--ink);background:rgba(255,255,255,.35);backdrop-filter:blur(2px)}
+.frames span:nth-child(1){width:clamp(60px,8vw,120px);height:clamp(80px,10vw,150px)}
+.frames span:nth-child(2){width:clamp(110px,15vw,230px);height:clamp(76px,10vw,150px);border-color:var(--blue)}
+.frames span:nth-child(3){width:clamp(70px,9vw,130px);height:clamp(96px,12.4vw,186px);border-color:var(--red)}
+.frames span:nth-child(4){width:clamp(100px,13vw,200px);height:clamp(64px,8.4vw,126px)}
+
+/* ---------- бегущая строка ---------- */
+.marquee{background:var(--khaki);overflow:hidden;white-space:nowrap;padding:14px 0}
+.marquee-track{display:inline-flex;align-items:center;animation:mq 46s linear infinite}
+.marquee-track span{font:800 clamp(26px,3vw,46px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;padding:0 clamp(18px,2vw,32px)}
+.mq-star{font:400 clamp(22px,2.4vw,36px)/1 var(--font);color:var(--yellow)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* ---------- вступление ---------- */
+.intro{padding:var(--sec) 0 0}
+.intro__row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,96px)}
+.intro__h{font-size:clamp(40px,5.4vw,84px);line-height:.98;letter-spacing:-.035em;margin-top:18px}
+.intro__text p{font-size:clamp(17px,1.35vw,20px);line-height:1.5}
+.intro__text p+p{margin-top:16px}
+.intro__act{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.intro__note{font-weight:700;font-size:clamp(17px,1.35vw,20px);margin-top:28px}
+
+/* ---------- 4 цифры ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:clamp(48px,6vw,80px)}
+.stat{display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(220px,19vw,280px);padding:26px}
+.stat__k{font:700 12px/1.2 var(--font);letter-spacing:.08em;text-transform:uppercase}
+.stat__v{font:800 clamp(46px,4.2vw,68px)/.9 var(--display);white-space:nowrap;text-transform:uppercase;letter-spacing:-.01em;margin-top:auto}
+.stat__d{font-size:14px;line-height:1.35;margin-top:12px}
+.s-pink{background:var(--pink)}.s-blue{background:var(--blue);color:#fff}.s-blue .stat__v{color:var(--yellow)}
+.s-khaki{background:var(--khaki)}.s-khaki .stat__v{color:var(--yellow)}
+.s-green{background:var(--green)}.s-green .stat__v{color:var(--blue)}
+
+/* ---------- бежевая секция с карточками ---------- */
+.beige{background:var(--beige);margin-top:var(--sec);padding:var(--sec) 0}
+.head-row{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:clamp(28px,3vw,48px)}
+.head-row .h2{margin:0}
+.head-row p{font-size:16px;max-width:520px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;padding:28px;min-height:clamp(260px,24vw,340px);display:flex;flex-direction:column}
+.card__k{font-size:13px;color:var(--grey);font-weight:500}
+.card h3{font-size:clamp(24px,2vw,30px);line-height:1.08;letter-spacing:-.02em;margin:8px 0 14px}
+.card p{font-size:15px;line-height:1.45}
+.card__n{margin-top:auto;font:800 64px/.8 var(--display);color:var(--beige)}
+
+/* ---------- пример: картина → раскадровка → фильм ---------- */
+.case{padding:var(--sec) 0 0}
+.case__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,40px) 20px}
+.cs{display:flex;flex-direction:column;min-width:0}
+.cs__media{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--beige);color:var(--ink)}
+.cs__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.cs__media:hover img{transform:scale(1.03)}
+.cs__tag{position:absolute;left:0;top:0;background:var(--yellow);padding:10px 14px;font:700 12px/1.2 var(--font);letter-spacing:.08em;text-transform:uppercase}
+.cs__zoom{position:absolute;right:0;bottom:0;width:44px;height:44px;display:grid;place-items:center;background:var(--orange)}
+.cs__num{font:800 clamp(56px,5vw,80px)/.9 var(--display);color:var(--red);margin:24px 0 8px}
+.cs h3{font-size:clamp(22px,1.8vw,26px);line-height:1.15;letter-spacing:-.01em;margin-bottom:10px}
+.cs p{font-size:15px;line-height:1.5}
+.cs--film{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;gap:clamp(20px,3vw,48px);align-items:center;background:var(--ink);color:#fff;padding:clamp(16px,2vw,28px)}
+.cs__player{background:#000;line-height:0}
+.cs__player video{display:block;width:100%;height:auto;aspect-ratio:1280/558;background:#000}
+.cs__label{display:inline-block;background:var(--orange);color:var(--ink);padding:10px 14px;font:700 12px/1.2 var(--font);letter-spacing:.08em;text-transform:uppercase}
+.cs--film .cs__num{margin-top:20px}
+.cs--film .quote{color:var(--ink)}
+.quote{margin:18px 0 0;padding:18px 20px;background:var(--pinklight);font:500 16px/1.45 var(--font)}
+
+/* ---------- программа ---------- */
+.steps{background:var(--pinklight);margin-top:var(--sec);padding:clamp(56px,7vw,112px) 0}
+.steps__lead{font-size:clamp(16px,1.3vw,19px);max-width:880px;margin:-12px 0 clamp(32px,4vw,56px)}
+.steps__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.4vw,40px)}
+.st__n{font:800 clamp(72px,7vw,112px)/.85 var(--display);color:var(--red)}
+.st__k{font:700 12px/1.2 var(--font);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 8px}
+.st h3{font-size:clamp(20px,1.6vw,24px);line-height:1.15;letter-spacing:-.01em}
+.st p{font-size:15px;line-height:1.45;margin-top:10px}
+.chat{display:flex;gap:20px;align-items:flex-start;background:#fff;padding:24px 28px;margin-top:clamp(32px,4vw,56px);max-width:880px}
+.chat__i{flex:none;width:48px;height:48px;display:grid;place-items:center;background:var(--orange)}
+.chat b{display:block;font-size:18px;margin-bottom:4px}
+.chat p{font-size:15px}
+.steps__act{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* ---------- абонемент ---------- */
+.price{padding:var(--sec) 0 0}
+.grand{background:var(--red);color:#fff;padding:clamp(32px,4vw,56px) clamp(24px,4vw,56px);display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:end}
+.grand__k{font:700 clamp(14px,1.2vw,18px)/1.2 var(--font);letter-spacing:.08em;text-transform:uppercase}
+.grand__v{font:800 clamp(80px,11vw,176px)/.85 var(--display);letter-spacing:-.01em;margin-top:12px;white-space:nowrap}
+.grand__v small{font-size:.5em}
+.grand ul{list-style:none;margin:0;padding:0;font-size:clamp(16px,1.3vw,19px);font-weight:500}
+.grand li{padding:14px 0;border-top:1px solid rgba(255,255,255,.55)}
+.grand li:last-child{border-bottom:1px solid rgba(255,255,255,.55)}
+.info{background:var(--yellow);margin-top:20px;padding:clamp(24px,3vw,44px);display:grid;grid-template-columns:.8fr 2fr;gap:clamp(20px,3vw,48px);align-items:center}
+.info h3{font-size:clamp(28px,2.6vw,40px);line-height:1;letter-spacing:-.02em}
+.info h3+p{margin-top:12px;font-size:15px}
+.info__cells{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cell{background:#fff;padding:18px 20px}
+.cell b{display:block;font:800 clamp(20px,1.7vw,26px)/1 var(--display);text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.cell span{font-size:14px;line-height:1.4}
+.price__act{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:28px}
+.price__act p{font-size:15px}
+
+/* ---------- FAQ ---------- */
+.faq{padding:var(--sec) 0 0}
+.faq__list{max-width:1040px}
+.qa{border-top:1px solid var(--ink)}
+.qa:last-child{border-bottom:1px solid var(--ink)}
+.qa h3{font-size:inherit}
+.qa__q{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;cursor:pointer;padding:22px 0;font:700 clamp(19px,1.8vw,24px)/1.3 var(--font);letter-spacing:-.01em}
+.qa__q i{flex:none;width:40px;height:40px;display:grid;place-items:center;background:var(--orange);transition:transform .3s ease}
+.qa.is-open .qa__q i{transform:rotate(45deg)}
+.qa__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.qa.is-open .qa__a{grid-template-rows:1fr}
+.qa__a>div{overflow:hidden}
+.qa__a p{padding:0 64px 24px 0;font-size:17px;line-height:1.55;max-width:860px}
+
+/* ---------- финал ---------- */
+.finale{padding:var(--sec) 0}
+.finale__row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.finale h2{font-size:clamp(44px,6.4vw,100px);line-height:.95;letter-spacing:-.04em}
+
+/* ---------- подвал ---------- */
+.footer{background:var(--beige);padding:clamp(40px,4vw,64px) 0 32px;font-size:14px;line-height:1.5}
+.footer__grid{display:grid;grid-template-columns:1.1fr 1.3fr 1.3fr 1fr;gap:32px}
+.footer .brand{padding:0;align-items:flex-start}
+.footer h4{margin:0 0 12px;font:700 12px/1.2 var(--font);letter-spacing:.08em;text-transform:uppercase}
+.footer p+p{margin-top:8px}
+.footer a{text-underline-offset:3px}
+.footer__bottom{margin-top:40px;padding-top:20px;border-top:1px solid rgba(17,17,20,.2);color:var(--grey);font-size:13px}
+
+/* ---------- адаптив ---------- */
+@media (max-width:1100px){
+  .stats,.cards,.steps__grid{grid-template-columns:repeat(2,1fr)}
+  .cs--film{grid-template-columns:1fr}
+  .footer__grid{grid-template-columns:1fr 1fr}
+  .info{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .nav,.corner{display:none}
+  .burger{display:block}
+  .header__in{padding-right:0}
+  .header.is-open .nav{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:100%;background:#fff;padding:8px var(--pad) 20px;border-bottom:1px solid var(--beige)}
+  .header.is-open .nav a{padding:16px 0;border-bottom:1px solid var(--beige);font-size:15px}
+  .header.is-open .nav .btn{margin-top:16px;border-bottom:2px solid var(--orange)}
+  .intro__row,.head-row,.grand{grid-template-columns:1fr}
+  .grand{align-items:start}
+}
+.nav .btn{display:none}
+@media (max-width:900px){.header.is-open .nav .btn{display:inline-flex}}
+@media (max-width:640px){
+  body{font-size:16px}
+  .stats,.cards,.case__grid,.steps__grid,.info__cells,.footer__grid{grid-template-columns:1fr}
+  .stat{min-height:180px}
+  .card{min-height:0}
+  .card__n{margin-top:20px}
+  .btn{width:100%}
+  .intro__act .btn,.steps__act .btn{width:100%}
+  .qa__a p{padding-right:0}
+  .frames span:nth-child(4){display:none}
+  .brand__txt{font-size:18px}
+  .hero__title{line-height:1.02}
+}
+  </style>
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="wrap header__in">
+      <a class="brand" href="#top" aria-label="Школа музейного кино — наверх">
+        <span class="brand__mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16"/><path d="M3 8h18M3 16h18M7 4v4M12 4v4M17 4v4M7 16v4M12 16v4M17 16v4"/></svg></span>
+        <span class="brand__txt">Школа<br>музейного кино<small>Галерея Ильи Глазунова</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Навигация по странице">
+        <a href="#idea">О студии</a>
+        <a href="#case">Пример фильма</a>
+        <a href="#program">Программа</a>
+        <a href="#price">Абонемент</a>
+        <a href="#faq">Вопросы</a>
+        <a class="btn btn-cta" data-signup href="https://cinematoschool.ru/consult">Записаться <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      </nav>
+      <a class="corner" data-signup href="https://cinematoschool.ru/consult"><span>Абонемент на месяц<br>6 000 ₽ · 4 занятия</span><b>Записаться →</b></a>
+      <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="h1">
+      <div class="wrap">
+        <p class="hero__top">Детская творческая студия · Галерея Ильи Глазунова</p>
+        <h1 class="hero__title" id="h1">Школа музейного кино<span>в&nbsp;Галерее Ильи Глазунова</span></h1>
+        <p class="hero__sub">Живопись → литература → кино</p>
+      </div>
+      <div class="wash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i>
+        <div class="frames"><span></span><span></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Живопись</span><b class="mq-star" aria-hidden="true">✦</b><span>Литература</span><b class="mq-star" aria-hidden="true">✦</b><span>Кино</span><b class="mq-star" aria-hidden="true">✦</b><span>Искусственный интеллект</span><b class="mq-star" aria-hidden="true">✦</b><span>Галерея Ильи Глазунова</span><b class="mq-star" aria-hidden="true">✦</b><span>ИИматограф</span><b class="mq-star" aria-hidden="true">✦</b><span>Союз ИИМАТОГРАФИСТОВ</span><b class="mq-star" aria-hidden="true">✦</b><span>Живопись</span><b class="mq-star" aria-hidden="true">✦</b><span>Литература</span><b class="mq-star" aria-hidden="true">✦</b><span>Кино</span><b class="mq-star" aria-hidden="true">✦</b><span>Искусственный интеллект</span><b class="mq-star" aria-hidden="true">✦</b><span>Галерея Ильи Глазунова</span><b class="mq-star" aria-hidden="true">✦</b><span>ИИматограф</span><b class="mq-star" aria-hidden="true">✦</b><span>Союз ИИМАТОГРАФИСТОВ</span><b class="mq-star" aria-hidden="true">✦</b></div></div>
+
+    <section class="intro" id="idea">
+      <div class="wrap">
+        <div class="intro__row">
+          <div>
+            <span class="kicker">О студии</span>
+            <h2 class="intro__h">Ребёнок не заучивает искусство — он проживает его изнутри</h2>
+          </div>
+          <div class="intro__text">
+            <p>Творческая студия для детей и семей, где музейные картины оживают на стыке живописи, литературы и искусственного интеллекта. Ребёнок создаёт собственный короткий фильм по мотивам полотна из экспозиции.</p>
+            <p>Вместе с кураторами участники находят в музейной картине историю, соединяют её с литературным текстом — стихами, прозой, притчей или письмами эпохи — и превращают в короткий фильм. Нейросети помогают оживить персонажей и пространство полотна, но главным автором замысла всегда остаётся ребёнок.</p>
+            <p class="intro__note">Абонемент на месяц: 6 000 ₽ · 4 очных занятия по выходным</p>
+            <div class="intro__act">
+              <a class="btn btn-cta" data-signup href="https://cinematoschool.ru/consult">Записаться <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+              <a class="btn btn-line" href="#case">Смотреть пример фильма</a>
+            </div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat s-pink"><span class="stat__k">Цикл</span><div><div class="stat__v">4 недели</div><p class="stat__d">1 месяц — цикл создания одной истории</p></div></div>
+          <div class="stat s-blue"><span class="stat__k">Занятия</span><div><div class="stat__v">4</div><p class="stat__d">Очных занятия по выходным</p></div></div>
+          <div class="stat s-khaki"><span class="stat__k">Результат</span><div><div class="stat__v">1 фильм</div><p class="stat__d">И премьера в музее</p></div></div>
+          <div class="stat s-green"><span class="stat__k">Абонемент</span><div><div class="stat__v">6 000 ₽</div><p class="stat__d">В месяц, 4 занятия</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="beige" id="benefits">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 class="h2">Что даёт студия ребёнку</h2>
+          <p>Живопись, литература, кино и технологии в одном деле.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><span class="card__k">Направление</span><h3>Живопись</h3><p>Насмотренность и вкус: ребёнок учится видеть композицию, свет, детали и дух эпохи.</p><span class="card__n" aria-hidden="true">I</span></article>
+          <article class="card"><span class="card__k">Направление</span><h3>Литература</h3><p>Живое слово: литература перестаёт быть школьным параграфом и становится ключом к смыслу истории.</p><span class="card__n" aria-hidden="true">II</span></article>
+          <article class="card"><span class="card__k">Направление</span><h3>Драматургия и&nbsp;защита</h3><p>Уверенность на публике: участники учатся выстраивать историю, аргументировать свой замысел и представлять работу зрителям.</p><span class="card__n" aria-hidden="true">III</span></article>
+          <article class="card"><span class="card__k">Направление</span><h3>Осознанная работа с&nbsp;ИИ</h3><p>Нейросети осваиваются не как игра, а как творческий инструмент в руках человека, где главным автором остаётся ребёнок.</p><span class="card__n" aria-hidden="true">IV</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case" id="case">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 class="h2">От одного полотна — к&nbsp;готовому фильму</h2>
+          <p>В студии мы смотрим на картину не как на экспонат за ограждением, а как на живую съёмочную локацию. Посмотрите, как это работает на примере одной истории.</p>
+        </div>
+        <div class="case__grid">
+          <article class="cs">
+            <a class="cs__media" href="assets/painting.jpg" target="_blank" rel="noopener" aria-label="Открыть картину в полном размере">
+              <img src="assets/painting.jpg" alt="Акварель: старинный дом на зимней улице в оттепель, дворник с лопатой на обледеневшей дороге" width="1600" height="900" loading="lazy">
+              <span class="cs__tag">Акварель</span><span class="cs__zoom" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+            </a>
+            <div class="cs__num">01</div>
+            <h3>Выбираем полотно</h3>
+            <p>Всматриваемся в детали: старинный дом, зимняя улица, дворник с лопатой на обледеневшей дороге. Разбираем эпоху, настроение и то, какая история может скрываться в картине.</p>
+          </article>
+          <article class="cs">
+            <a class="cs__media" href="assets/storyboard.jpg" target="_blank" rel="noopener" aria-label="Открыть раскадровку в полном размере">
+              <img src="assets/storyboard.jpg" alt="Раскадровка 3×3: история о дворнике и женщине на обледеневшей дорожке" width="1600" height="900" loading="lazy">
+              <span class="cs__tag">Раскадровка · 9 кадров</span><span class="cs__zoom" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+            </a>
+            <div class="cs__num">02</div>
+            <h3>Придумываем сюжет</h3>
+            <p>Раскладываем историю на 9 кадров: женщина боится поскользнуться на льду и держится за дерево, дворник посыпает дорожку песком — и она с благодарной улыбкой входит в тёплый дом.</p>
+          </article>
+          <article class="cs cs--film" id="case-film">
+            <div class="cs__player">
+              <video controls playsinline preload="metadata" poster="assets/film-poster.jpg" width="1280" height="558">
+                <source src="assets/film.mp4" type="video/mp4">
+                Ваш браузер не поддерживает видео.
+              </video>
+            </div>
+            <div class="cs__side">
+              <span class="cs__label">Готовый фильм · 33 сек</span>
+              <div class="cs__num">03</div>
+              <h3>Картина оживает</h3>
+              <p>Акварель оживает под камерную струнную музыку, звучит авторский текст, а в финале кадр снова возвращается в картину.</p>
+              <blockquote class="quote">«Доброта — это когда ты не просто замечаешь, что человеку трудно идти… достаточно немного песка на обледеневшей дорожке»</blockquote>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps" id="program">
+      <div class="wrap">
+        <h2 class="h2">Четыре выходных, поддержка в&nbsp;чате и&nbsp;премьера в&nbsp;музее</h2>
+        <p class="steps__lead">Цикл создания одной истории длится 4 недели (1 месяц): четыре очных занятия по выходным в залах и учебном пространстве галереи, а между занятиями работает общий чат, где участники делятся наработками и получают помощь кураторов.</p>
+        <div class="steps__grid">
+          <div class="st"><div class="st__n">1</div><div class="st__k">Занятие 1</div><h3>Знакомство с&nbsp;картиной</h3><p>Знакомство с картиной, изучение её истории и основ драматургии. Знакомство с нейросетями и агрегаторами. Оформление подписки.</p></div>
+          <div class="st"><div class="st__n">2</div><div class="st__k">Занятие 2</div><h3>Защита проекта и&nbsp;подготовка референсов</h3></div>
+          <div class="st"><div class="st__n">3</div><div class="st__k">Занятие 3</div><h3>Создание изображений и&nbsp;раскадровок</h3></div>
+          <div class="st"><div class="st__n">4</div><div class="st__k">Занятие 4</div><h3>Представление и&nbsp;защита проектов</h3><p>Мини-фестиваль и показ готовых фильмов в музее для участников, семей и гостей.</p></div>
+        </div>
+        <div class="chat">
+          <span class="chat__i" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4V5z"/></svg></span>
+          <div><b>Общий рабочий чат между встречами</b><p>Участники обмениваются знаниями, дорабатывают материал и получают поддержку кураторов всю неделю между очными занятиями.</p></div>
+        </div>
+        <div class="steps__act">
+          <a class="btn btn-cta" data-signup href="https://cinematoschool.ru/consult">Записаться <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a class="btn btn-line" href="#price">Абонемент и запись</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="price" id="price">
+      <div class="wrap">
+        <h2 class="h2">Запись в&nbsp;ближайший набор</h2>
+        <div class="grand">
+          <div>
+            <div class="grand__k">Абонемент на месяц</div>
+            <div class="grand__v">6 000 <small>₽</small></div>
+          </div>
+          <ul>
+            <li>4 очных занятия по выходным</li>
+            <li>Поддержка кураторов в рабочем чате</li>
+            <li>Участие в музейном мини-фестивале</li>
+          </ul>
+        </div>
+        <div class="info">
+          <div><h3>Школа музейного кино</h3><p>Галерея Ильи Глазунова</p></div>
+          <div class="info__cells">
+            <div class="cell"><b>Место</b><span>Галерея Ильи Глазунова, Москва, ул. Волхонка, д.&nbsp;13 (м.&nbsp;Кропоткинская)</span></div>
+            <div class="cell"><b>Формат</b><span>Очные занятия по выходным и сопровождение кураторов в чате</span></div>
+            <div class="cell"><b>Результат</b><span>Готовый короткий фильм и показ на музейном мини-фестивале</span></div>
+          </div>
+        </div>
+        <div class="price__act">
+          <a class="btn btn-cta" data-signup href="https://cinematoschool.ru/consult">Записаться <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <p>Есть вопросы? Позвоните: <a class="link" href="tel:+79850732165">+7 985 073-21-65</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <h2 class="h2">Частые вопросы</h2>
+        <div class="faq__list">
+          <div class="qa">
+            <h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa0" id="qq0">Для кого студия?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2"/></svg></i></button></h3>
+            <div class="qa__a" id="qa0" role="region" aria-labelledby="qq0"><div><p>Для детей и семей, которые хотят по-новому увидеть музейную живопись. Ребёнок создаёт собственный короткий фильм по мотивам полотна из экспозиции Галереи Ильи Глазунова, а взрослые могут быть рядом на всех этапах и на премьере.</p></div></div>
+          </div>
+          <div class="qa">
+            <h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa1" id="qq1">Сколько стоит участие?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2"/></svg></i></button></h3>
+            <div class="qa__a" id="qa1" role="region" aria-labelledby="qq1"><div><p>Абонемент на месяц — 6 000 ₽. В него входят 4 очных занятия по выходным, поддержка кураторов в рабочем чате и участие в музейном мини-фестивале.</p></div></div>
+          </div>
+          <div class="qa">
+            <h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa2" id="qq2">Где проходят занятия?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2"/></svg></i></button></h3>
+            <div class="qa__a" id="qa2" role="region" aria-labelledby="qq2"><div><p>В залах и учебном пространстве Галереи Ильи Глазунова: Москва, ул. Волхонка, д. 13 (м. Кропоткинская).</p></div></div>
+          </div>
+          <div class="qa">
+            <h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa3" id="qq3">Нужен ли опыт работы с нейросетями?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2"/></svg></i></button></h3>
+            <div class="qa__a" id="qa3" role="region" aria-labelledby="qq3"><div><p>Нет. На первом занятии участники знакомятся с нейросетями и агрегаторами и оформляют подписку. Нейросети осваиваются как творческий инструмент, а главным автором замысла всегда остаётся ребёнок.</p></div></div>
+          </div>
+          <div class="qa">
+            <h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa4" id="qq4">Что происходит между занятиями?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2"/></svg></i></button></h3>
+            <div class="qa__a" id="qa4" role="region" aria-labelledby="qq4"><div><p>Работает общий чат: участники обмениваются знаниями, дорабатывают материал и получают поддержку кураторов всю неделю между очными встречами.</p></div></div>
+          </div>
+          <div class="qa">
+            <h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa5" id="qq5">Что получится в итоге?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2"/></svg></i></button></h3>
+            <div class="qa__a" id="qa5" role="region" aria-labelledby="qq5"><div><p>Готовый короткий фильм по мотивам музейной картины и его показ на мини-фестивале в музее для участников, семей и гостей.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="finale">
+      <div class="wrap finale__row">
+        <h2>Выберите картину.<br>Расскажите её историю.</h2>
+        <a class="btn btn-cta" data-signup href="https://cinematoschool.ru/consult">Записаться <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <a class="brand" href="#top" aria-label="Наверх">
+          <span class="brand__mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16"/><path d="M3 8h18M3 16h18M7 4v4M12 4v4M17 4v4M7 16v4M12 16v4M17 16v4"/></svg></span>
+          <span class="brand__txt">Школа<br>музейного кино<small>Галерея Ильи Глазунова</small></span>
+        </a>
+        <div>
+          <h4>Проект</h4>
+          <p>Совместный образовательный проект НКО «Институт визуальных коммуникаций» и сообщества «Союз ИИМАТОГРАФИСТОВ» по методике «ИИматограф».</p>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <p>Галерея Ильи Глазунова, Москва, ул. Волхонка, д.&nbsp;13 (м.&nbsp;Кропоткинская)</p>
+          <p><a href="tel:+79850732165">+7 985 073-21-65</a></p>
+        </div>
+        <div>
+          <h4>Ссылки</h4>
+          <p><a href="https://aimatograf.ru/">aimatograf.ru</a></p>
+          <p><a href="https://aimatograf.ru/ivk/">Все проекты</a></p>
+          <p><a data-signup href="https://cinematoschool.ru/consult">Записаться</a></p>
+        </div>
+      </div>
+      <div class="footer__bottom">© <span id="year">2026</span> Школа музейного кино · Галерея Ильи Глазунова</div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      // Единая ссылка записи: замените здесь, и она применится ко всем кнопкам «Записаться».
+      var SIGNUP_URL = "https://cinematoschool.ru/consult";
+      document.querySelectorAll("[data-signup]").forEach(function(a){ a.href = SIGNUP_URL; });
+      var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
+
+      var header = document.querySelector(".header");
+      var burger = document.querySelector(".burger");
+      burger.addEventListener("click", function(){
+        var open = header.classList.toggle("is-open");
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      document.querySelectorAll("#nav a").forEach(function(a){
+        a.addEventListener("click", function(){ header.classList.remove("is-open"); burger.setAttribute("aria-expanded","false"); });
+      });
+
+      document.querySelectorAll(".qa__q").forEach(function(b){
+        b.addEventListener("click", function(){
+          var qa = b.closest(".qa");
+          var open = qa.classList.toggle("is-open");
+          b.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
