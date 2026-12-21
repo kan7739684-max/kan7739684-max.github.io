@@ -151,6 +151,56 @@ p{margin:0}
 .cs--film .quote{color:var(--ink)}
 .quote{margin:18px 0 0;padding:18px 20px;background:var(--pinklight);font:500 16px/1.45 var(--font)}
 
+
+/* ---------- мини-квест: четыре рамки и общий опрос ---------- */
+.quiz{padding:var(--sec) 0 0}
+.quiz__badge{display:inline-block;background:var(--yellow);color:var(--ink);padding:8px 14px;font:700 12px/1.2 var(--font);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.qgal{display:grid;grid-template-columns:0.66fr 0.58fr 1.69fr 2.03fr;gap:16px;align-items:stretch;margin-bottom:clamp(24px,3vw,36px)}
+.qframe{margin:0;display:flex;flex-direction:column;background:#fff;border:6px solid var(--ink);min-width:0}
+.qframe--blue{border-color:var(--blue)}
+.qframe--red{border-color:var(--red)}
+.qframe__media{position:relative;display:block;width:100%;height:clamp(190px,18vw,252px);padding:0;border:0;background:var(--beige);cursor:pointer;overflow:hidden}
+.qframe__media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform .45s ease}
+.qframe--wide .qframe__media img{object-position:center center}
+.qframe__media:hover img{transform:scale(1.03)}
+.qframe__media:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.qframe__zoom{position:absolute;right:0;bottom:0;width:38px;height:38px;display:grid;place-items:center;background:var(--orange);color:var(--ink)}
+.qframe__cap{flex:1;display:flex;align-items:center;gap:4px;padding:10px 12px;background:var(--ink);color:#fff;font:700 12px/1.25 var(--font);letter-spacing:.03em;text-transform:uppercase}
+.qframe--blue .qframe__cap{background:var(--blue)}
+.qframe--red .qframe__cap{background:var(--red)}
+.qframe__cap b{font:800 15px/1 var(--display);letter-spacing:.05em;margin-right:4px}
+
+.qpoll{border:6px solid var(--ink);background:#fff}
+.qpoll__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;padding:clamp(20px,2.4vw,30px) clamp(20px,2.6vw,34px);background:var(--beige);border-bottom:2px solid rgba(17,17,20,.14)}
+.qpoll__q{font:700 clamp(22px,2.2vw,32px)/1.12 var(--font);letter-spacing:-.02em;max-width:780px}
+.qpoll__note{font:700 12px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.qpoll__body{padding:clamp(20px,2.6vw,34px)}
+.qpoll__opts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.qopt{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;padding:18px 20px;background:#fff;color:var(--ink);border:2px solid rgba(17,17,20,.24);font:400 15px/1.45 var(--font);text-align:left;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.qopt:hover{border-color:var(--ink);background:var(--beige)}
+.qopt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.qopt__tag{font:800 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;background:var(--beige);color:var(--ink)}
+.qopt.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
+.qopt.is-active .qopt__tag{background:var(--yellow);color:var(--ink)}
+.qopt[data-accent="blue"].is-active{background:var(--blue);border-color:var(--blue);color:#fff}
+.qopt[data-accent="red"].is-active{background:var(--red);border-color:var(--red);color:#fff}
+.qpoll__reply{display:none;margin-top:20px;padding:20px 24px;background:var(--pinklight);border-left:6px solid var(--ink);font:500 16px/1.5 var(--font);color:var(--ink)}
+.qpoll__reply.is-open{display:block}
+.qpoll__reply[data-accent="blue"]{border-left-color:var(--blue)}
+.qpoll__reply[data-accent="red"]{border-left-color:var(--red)}
+.qpoll__reply b{display:block;font:700 12px/1.2 var(--font);letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+.qpoll__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:22px;padding-top:20px;border-top:2px solid var(--beige)}
+.qpoll__own{font:500 15px/1.45 var(--font);color:var(--ink);max-width:620px}
+
+/* лайтбокс */
+.qbox{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(17,17,20,.88)}
+.qbox.is-open{display:flex}
+.qbox__in{position:relative;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;background:#fff;border:6px solid var(--ink)}
+.qbox__img{display:block;max-width:100%;max-height:calc(100vh - 140px);width:auto;height:auto;object-fit:contain;background:var(--beige)}
+.qbox__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;background:var(--ink);color:#fff;font:700 13px/1.2 var(--font);letter-spacing:.05em;text-transform:uppercase}
+.qbox__close{flex:none;width:40px;height:40px;border:0;background:var(--orange);color:var(--ink);font:700 24px/1 var(--font);cursor:pointer;display:grid;place-items:center}
+.qbox__close:hover{background:var(--yellow)}
+
 /* ---------- программа ---------- */
 .steps{background:var(--pinklight);margin-top:var(--sec);padding:clamp(56px,7vw,112px) 0}
 .steps__lead{font-size:clamp(16px,1.3vw,19px);max-width:880px;margin:-12px 0 clamp(32px,4vw,56px)}
@@ -227,6 +277,10 @@ p{margin:0}
   .header.is-open .nav a{padding:16px 0;border-bottom:1px solid var(--beige);font-size:15px}
   .header.is-open .nav .btn{margin-top:16px;border-bottom:2px solid var(--orange)}
   .intro__row,.head-row,.grand{grid-template-columns:1fr}
+  .qgal{grid-template-columns:repeat(2,1fr);gap:12px}
+  .qframe--tall .qframe__media{height:auto;aspect-ratio:3/4}
+  .qframe--wide .qframe__media{height:auto;aspect-ratio:16/9}
+  .qpoll__opts{grid-template-columns:1fr}
   .grand{align-items:start}
 }
 .nav .btn{display:none}
@@ -234,6 +288,12 @@ p{margin:0}
 @media (max-width:640px){
   body{font-size:16px}
   .stats,.cards,.case__grid,.steps__grid,.info__cells,.footer__grid{grid-template-columns:1fr}
+  .qgal{gap:10px}
+  .qframe{border-width:4px}
+  .qframe__cap{padding:8px 9px;font-size:11px}
+  .qframe__zoom{width:32px;height:32px}
+  .qpoll{border-width:4px}
+  .qopt{padding:14px 15px;font-size:14px}
   .stat{min-height:180px}
   .card{min-height:0}
   .card__n{margin-top:20px}
@@ -365,6 +425,88 @@ p{margin:0}
       </div>
     </section>
 
+
+    <section class="quiz" id="quiz" aria-labelledby="quiz-h2">
+      <div class="wrap">
+        <span class="quiz__badge">Школа музейного кино · Мини-квест · Галерея Ильи Глазунова</span>
+        <div class="head-row">
+          <h2 class="h2" id="quiz-h2">Какая история скрыта в&nbsp;четырёх картинах?</h2>
+          <p>Почувствуйте себя режиссёром Школы музейного кино. Перед вами четыре полотна из залов Галереи Ильи Глазунова — нажмите на любую картину, чтобы рассмотреть детали, и выберите сюжет, который свяжет их в один фильм.</p>
+        </div>
+
+        <div class="qgal" aria-label="Четыре картины из Галереи Ильи Глазунова">
+          <figure class="qframe qframe--tall">
+            <button type="button" class="qframe__media" data-qzoom="assets/quiz-1.jpg" data-qcap="01 · Княжна на ветру" aria-label="Увеличить картину: 01 · Княжна на ветру">
+              <img src="assets/quiz-1.jpg" alt="Картина из Галереи Ильи Глазунова: русская княжна в красной шапке и белом платке на ветру на фоне грозовых облаков и башни" loading="lazy">
+              <span class="qframe__zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+            </button>
+            <figcaption class="qframe__cap"><b>01</b> · Княжна на ветру</figcaption>
+          </figure>
+
+          <figure class="qframe qframe--tall qframe--blue">
+            <button type="button" class="qframe__media" data-qzoom="assets/quiz-2.jpg" data-qcap="02 · Гусляр и дружина" aria-label="Увеличить картину: 02 · Гусляр и дружина">
+              <img src="assets/quiz-2.jpg" alt="Картина из Галереи Ильи Глазунова: седой гусляр с поднятой рукой на фоне дружины и неба" loading="lazy">
+              <span class="qframe__zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+            </button>
+            <figcaption class="qframe__cap"><b>02</b> · Гусляр и дружина</figcaption>
+          </figure>
+
+          <figure class="qframe qframe--wide qframe--red">
+            <button type="button" class="qframe__media" data-qzoom="assets/quiz-3.jpg" data-qcap="03 · Воин под радугой" aria-label="Увеличить картину: 03 · Воин под радугой">
+              <img src="assets/quiz-3.jpg" alt="Картина из Галереи Ильи Глазунова: раненый воин со стрелой в траве под радугой, скачущий конь и белокаменный город" loading="lazy">
+              <span class="qframe__zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+            </button>
+            <figcaption class="qframe__cap"><b>03</b> · Воин под радугой</figcaption>
+          </figure>
+
+          <figure class="qframe qframe--wide">
+            <button type="button" class="qframe__media" data-qzoom="assets/quiz-4.jpg" data-qcap="04 · Сергий Радонежский и Андрей Рублёв" aria-label="Увеличить картину: 04 · Сергий Радонежский и Андрей Рублёв">
+              <img src="assets/quiz-4.jpg" alt="Картина из Галереи Ильи Глазунова: Сергий Радонежский и Андрей Рублёв на берегу реки перед закатом" loading="lazy">
+              <span class="qframe__zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+            </button>
+            <figcaption class="qframe__cap"><b>04</b> · Сергий Радонежский и Андрей Рублёв</figcaption>
+          </figure>
+        </div>
+
+        <div class="qpoll">
+          <div class="qpoll__head">
+            <h3 class="qpoll__q">Если бы эти четыре картины стали кадрами одного фильма — какой сюжет вы бы сняли?</h3>
+            <span class="qpoll__note">Открытый творческий опрос · Без «правильно» и «неправильно»</span>
+          </div>
+          <div class="qpoll__body">
+            <div class="qpoll__opts" role="group" aria-label="Варианты общего сюжета для четырёх картин">
+              <button type="button" class="qopt" data-accent="ink" data-reply="Начнём с крупного плана глаз княжны под раскат грома, затем склейкой уйдём в звон одной струны гуслей, стук копыт под радугой и тихий плеск вечерней реки — четыре образа соберутся в одну загадку.">
+                <span class="qopt__tag">Тайна</span>
+                <span>Княжна подаёт знак с башни, старый гусляр прячет в песне тайный путь, раненый воин успевает передать весть под радугой — и разгадка открывается у реки, где Сергий Радонежский и Андрей Рублёв встречают закат.</span>
+              </button>
+              <button type="button" class="qopt" data-accent="blue" data-reply="Построим монтаж на контрасте темпа: от тревожного ветра и голосов дружины — к долгой паузе у воды на закате, где тишина и взгляд героев скажут больше любых слов.">
+                <span class="qopt__tag">Драма</span>
+                <span>Накануне грозного испытания каждый делает свой выбор: княжна решается сказать правду, гусляр обращается к дружине, воин защищает родной город, а учитель и ученик у реки ищут силы идти дальше.</span>
+              </button>
+              <button type="button" class="qopt" data-accent="red" data-reply="Откроем фильм движением белого платка на фоне грозовых туч и проведём зрителя через четыре цвета — от тёмного неба к дуге радуги и золоту заката, завершая кадр живым мазком иконописца.">
+                <span class="qopt__tag">Притча</span>
+                <span>История о свете, который сильнее бури: ветер не ломает княжну, песня гусляра напоминает о доме, радуга становится знаком надежды над полем, а беседа у реки превращает пережитое в образ на века.</span>
+              </button>
+              <button type="button" class="qopt" data-accent="ink" data-reply="Зададим ритм с первой секунды: свист ветра, перебор гуслей, нарастающий топот копыт в высокой траве и широкий панорамный финал над рекой, как в настоящем музейном кинопутешествии.">
+                <span class="qopt__tag">Приключение</span>
+                <span>Большой путь через всю Русь: от башни в грозу и рассветного похода дружины под напев гусляра — к стремительной скачке верного коня к белокаменным стенам и встрече на берегу далёкой реки.</span>
+              </button>
+            </div>
+
+            <div class="qpoll__reply" id="qpoll-reply" aria-live="polite">
+              <b>Идея режиссёра · Первый кадр и монтаж</b>
+              <span id="qpoll-reply-text"></span>
+            </div>
+
+            <div class="qpoll__foot">
+              <p class="qpoll__own">Или придумайте свой сюжет — именно с этого начинается занятие в Школе музейного кино.</p>
+              <a class="btn btn-cta" data-signup href="https://cinematoschool.ru/consult">Записаться в студию →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="steps" id="program">
       <div class="wrap">
         <h2 class="h2">Четыре выходных, поддержка в&nbsp;чате и&nbsp;премьера в&nbsp;музее</h2>
@@ -482,6 +624,17 @@ p{margin:0}
     </div>
   </footer>
 
+
+  <div class="qbox" id="qbox" role="dialog" aria-modal="true" aria-label="Просмотр картины" hidden>
+    <div class="qbox__in">
+      <div class="qbox__bar">
+        <span id="qbox-cap"></span>
+        <button type="button" class="qbox__close" id="qbox-close" aria-label="Закрыть просмотр">×</button>
+      </div>
+      <img class="qbox__img" id="qbox-img" src="" alt="">
+    </div>
+  </div>
+
   <script>
     (function(){
       // Единая ссылка записи: замените здесь, и она применится ко всем кнопкам «Записаться».
@@ -506,6 +659,50 @@ p{margin:0}
           b.setAttribute("aria-expanded", open ? "true" : "false");
         });
       });
+
+      // Общий открытый квиз «Школа музейного кино»
+      var qOpts = document.querySelectorAll(".qpoll .qopt");
+      var qReply = document.getElementById("qpoll-reply");
+      var qReplyText = document.getElementById("qpoll-reply-text");
+      qOpts.forEach(function(btn){
+        btn.addEventListener("click", function(){
+          qOpts.forEach(function(o){ o.classList.remove("is-active"); o.setAttribute("aria-pressed","false"); });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-pressed","true");
+          if (qReply && qReplyText){
+            qReplyText.textContent = btn.getAttribute("data-reply") || "";
+            qReply.setAttribute("data-accent", btn.getAttribute("data-accent") || "ink");
+            qReply.classList.add("is-open");
+          }
+        });
+      });
+
+      // Лайтбокс для картин квиза
+      var qbox = document.getElementById("qbox");
+      var qboxImg = document.getElementById("qbox-img");
+      var qboxCap = document.getElementById("qbox-cap");
+      var qboxClose = document.getElementById("qbox-close");
+      function closeQbox(){
+        if (!qbox) return;
+        qbox.classList.remove("is-open");
+        qbox.setAttribute("hidden", "");
+      }
+      document.querySelectorAll("[data-qzoom]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          if (!qbox || !qboxImg) return;
+          qboxImg.src = btn.getAttribute("data-qzoom") || "";
+          var innerImg = btn.querySelector("img");
+          qboxImg.alt = innerImg ? innerImg.alt : "";
+          if (qboxCap) qboxCap.textContent = btn.getAttribute("data-qcap") || "";
+          qbox.removeAttribute("hidden");
+          qbox.classList.add("is-open");
+          if (qboxClose) qboxClose.focus();
+        });
+      });
+      if (qboxClose) qboxClose.addEventListener("click", closeQbox);
+      if (qbox) qbox.addEventListener("click", function(e){ if (e.target === qbox) closeQbox(); });
+      document.addEventListener("keydown", function(e){ if (e.key === "Escape" && qbox && qbox.classList.contains("is-open")) closeQbox(); });
+
     })();
   </script>
 </body>
