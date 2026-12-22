@@ -101,6 +101,11 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
 /* ---------- вступление ---------- */
+.epigraph{padding:var(--sec) 0 0;text-align:center}
+.epigraph__q{max-width:900px;margin:0 auto;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.7vw,40px);line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
+.epigraph__mark{display:block;font-family:var(--serif);font-size:clamp(56px,6vw,88px);line-height:.6;color:var(--khaki);margin-bottom:14px}
+.epigraph__cap{display:inline-flex;align-items:center;gap:14px;margin-top:26px;font-size:clamp(14px,1.1vw,16px);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.epigraph__cap::before,.epigraph__cap::after{content:"";width:36px;height:1px;background:var(--khaki)}
 .intro{padding:var(--sec) 0 0}
 .intro__row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,96px)}
 .intro__h{font-size:clamp(40px,5.4vw,84px);line-height:.98;letter-spacing:-.035em;margin-top:18px}
@@ -339,6 +344,15 @@ p{margin:0}
     </section>
 
     <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Живопись</span><b class="mq-star" aria-hidden="true">✦</b><span>Литература</span><b class="mq-star" aria-hidden="true">✦</b><span>Кино</span><b class="mq-star" aria-hidden="true">✦</b><span>Искусственный интеллект</span><b class="mq-star" aria-hidden="true">✦</b><span>Галерея Ильи Глазунова</span><b class="mq-star" aria-hidden="true">✦</b><span>ИИматограф</span><b class="mq-star" aria-hidden="true">✦</b><span>Союз ИИМАТОГРАФИСТОВ</span><b class="mq-star" aria-hidden="true">✦</b><span>Живопись</span><b class="mq-star" aria-hidden="true">✦</b><span>Литература</span><b class="mq-star" aria-hidden="true">✦</b><span>Кино</span><b class="mq-star" aria-hidden="true">✦</b><span>Искусственный интеллект</span><b class="mq-star" aria-hidden="true">✦</b><span>Галерея Ильи Глазунова</span><b class="mq-star" aria-hidden="true">✦</b><span>ИИматограф</span><b class="mq-star" aria-hidden="true">✦</b><span>Союз ИИМАТОГРАФИСТОВ</span><b class="mq-star" aria-hidden="true">✦</b></div></div>
+
+    <section class="epigraph" aria-label="Эпиграф">
+      <div class="wrap">
+        <figure>
+          <blockquote class="epigraph__q"><span class="epigraph__mark" aria-hidden="true">“</span>Я&nbsp;выучился не&nbsp;глядеть на&nbsp;картину со&nbsp;стороны, а&nbsp;самому вращаться в&nbsp;картине, в&nbsp;ней жить</blockquote>
+          <figcaption class="epigraph__cap">Василий Кандинский, «Ступени»</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section class="intro" id="idea">
       <div class="wrap">
