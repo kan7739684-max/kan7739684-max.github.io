@@ -221,6 +221,15 @@ p{margin:0}
 .steps__act{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
 /* ---------- абонемент ---------- */
+.gain{padding:var(--sec) 0 0}
+.gain .head-row .kicker{margin-bottom:14px}
+.gain__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gain__card{background:var(--beige);padding:clamp(24px,2.4vw,36px);display:flex;flex-direction:column;border-top:3px solid var(--khaki)}
+.gain__n{font:800 clamp(44px,4vw,60px)/.85 var(--display);color:var(--khaki)}
+.gain__card h3{font-size:clamp(22px,1.8vw,27px);line-height:1.1;letter-spacing:-.02em;margin:18px 0 12px}
+.gain__card p{font-size:15px;line-height:1.45}
+@media (max-width:900px){.gain__grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.gain__grid{grid-template-columns:1fr}}
 .price{padding:var(--sec) 0 0}
 .grand{background:var(--red);color:#fff;padding:clamp(32px,4vw,56px) clamp(24px,4vw,56px);display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:end}
 .grand__k{font:700 clamp(14px,1.2vw,18px)/1.2 var(--font);letter-spacing:.08em;text-transform:uppercase}
@@ -538,6 +547,23 @@ p{margin:0}
         <div class="steps__act">
           <a class="btn btn-cta" data-signup href="https://cinematoschool.ru/consult">Записаться <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
           <a class="btn btn-line" href="#price">Абонемент и запись</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gain" id="gain" aria-labelledby="gain-h2">
+      <div class="wrap">
+        <div class="head-row">
+          <div><span class="kicker">Для участников</span><h2 class="h2" id="gain-h2">Что ты получишь в&nbsp;этом эксперименте</h2></div>
+          <p>Не&nbsp;кружок «для галочки», а&nbsp;настоящий творческий опыт и&nbsp;результат, которым можно гордиться.</p>
+        </div>
+        <div class="gain__grid">
+          <article class="gain__card"><span class="gain__n" aria-hidden="true">01</span><h3>Готовая работа в&nbsp;портфолио</h3><p>Не учебное задание «в&nbsp;стол», а&nbsp;собственный короткий фильм с&nbsp;твоим именем в&nbsp;титрах, который не&nbsp;стыдно выложить в&nbsp;соцсети и&nbsp;приложить при поступлении.</p></article>
+          <article class="gain__card"><span class="gain__n" aria-hidden="true">02</span><h3>Опыт работы в&nbsp;команде с&nbsp;профи кино и&nbsp;ТВ</h3><p>Весь путь от&nbsp;идеи и&nbsp;раскадровки до&nbsp;монтажа и&nbsp;премьеры, как в&nbsp;настоящей студии.</p></article>
+          <article class="gain__card"><span class="gain__n" aria-hidden="true">03</span><h3>Топ-нейросети на&nbsp;практике</h3><p>Современные ИИ-инструменты для видео, анимации и&nbsp;звука, чтобы технологии работали на&nbsp;твой замысел.</p></article>
+          <article class="gain__card"><span class="gain__n" aria-hidden="true">04</span><h3>Живое общение с&nbsp;экспертами по&nbsp;режиссуре кино и&nbsp;анимации</h3><p>Честный разбор идеи, советы от&nbsp;практиков и&nbsp;разговор на&nbsp;равных, без оценок и&nbsp;скучных лекций.</p></article>
+          <article class="gain__card"><span class="gain__n" aria-hidden="true">05</span><h3>Участие в&nbsp;настоящем фестивале</h3><p>Твой фильм выйдет на&nbsp;реальный показ и&nbsp;найдёт своего зрителя.</p></article>
+          <article class="gain__card"><span class="gain__n" aria-hidden="true">06</span><h3>Признание экспертов и&nbsp;приз зрительских симпатий</h3><p>Обратная связь от&nbsp;жюри, поддержка сообщества и&nbsp;шанс забрать награду по&nbsp;итогам зрительского голосования.</p></article>
         </div>
       </div>
     </section>
